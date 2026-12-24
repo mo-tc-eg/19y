@@ -1,1251 +1,413 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
-<meta name="theme-color" content="#10251B" />
-<title>حديقتي — إدارة سقاية الشجر</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1026">
+<title>١٩ سنة</title>
+<link href="https://fonts.googleapis.com/css2?family=Handjet:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --dark-green: #10251B;
-    --primary-green: #17613C;
-    --secondary-green: #2C9B63;
-    --bg: #F4F6F1;
-    --white: #FFFFFF;
-    --text: #14251D;
-    --text-secondary: #77817B;
-    --line: rgba(16, 37, 27, 0.08);
-    --yellow: #E8A93B;
-    --red: #D9534F;
-    --black: #2A2A2A;
-    --amber: #C98A2B;
-    --radius-lg: 28px;
-    --radius-md: 22px;
-    --radius-sm: 18px;
-    --shadow-sm: 0 2px 10px rgba(16, 37, 27, 0.05);
-    --shadow-md: 0 8px 24px rgba(16, 37, 27, 0.07);
-    --app-max: 480px;
-    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-    background: var(--bg); color: var(--text); direction: rtl;
-    -webkit-font-smoothing: antialiased; overscroll-behavior-y: none;
-  }
-  body { min-height: 100vh; min-height: 100dvh; }
-  button { font-family: inherit; border: none; background: none; cursor: pointer; color: inherit; font-size: inherit; }
-  img { display: block; max-width: 100%; }
-  .app {
-    max-width: var(--app-max); margin: 0 auto; min-height: 100vh; min-height: 100dvh;
-    background: var(--bg); padding-bottom: calc(96px + env(safe-area-inset-bottom));
-    position: relative; overflow-x: hidden;
-  }
-  @media (min-width: 640px) { :root { --app-max: 620px; } }
-  @media (min-width: 1000px) { :root { --app-max: 820px; } }
-
-  /* HERO */
-  .hero {
-    position: relative; background: linear-gradient(155deg, #10251B 0%, #17613C 90%);
-    color: #fff; padding: 22px 22px 34px; border-radius: 0 0 32px 32px; overflow: hidden;
-    box-shadow: 0 10px 30px rgba(16, 37, 27, 0.18);
-  }
-  .hero::before {
-    content: ''; position: absolute; inset: -40% -40% auto auto; width: 260px; height: 260px;
-    background: radial-gradient(circle, rgba(44, 155, 99, 0.55), transparent 68%);
-    filter: blur(10px); pointer-events: none;
-  }
-  .hero-top { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 34px; }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand-icon {
-    width: 42px; height: 42px; border-radius: 14px; background: rgba(255,255,255,0.10);
-    border: 1px solid rgba(255,255,255,0.14); display: grid; place-items: center;
-    color: #fff; backdrop-filter: blur(6px);
-  }
-  .brand-icon svg { width: 22px; height: 22px; }
-  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-  .brand-name { font-weight: 800; font-size: 18px; letter-spacing: -0.2px; }
-  .brand-tag { font-size: 12px; color: rgba(255,255,255,0.65); font-weight: 500; margin-top: 2px; }
-  .day-chip {
-    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 9px 14px;
-    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 16px; backdrop-filter: blur(8px);
-  }
-  .day-chip-label { font-size: 10.5px; font-weight: 600; color: rgba(255,255,255,0.6); letter-spacing: 0.5px; }
-  .day-chip-value { font-size: 12.5px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 6px; }
-  .day-chip-value::before {
-    content: ''; width: 6px; height: 6px; border-radius: 50%; background: #66E0A3;
-    box-shadow: 0 0 0 3px rgba(102, 224, 163, 0.25);
-  }
-  .hero-content { position: relative; }
-  .greeting { font-size: 14px; color: rgba(255,255,255,0.72); font-weight: 500; margin-bottom: 8px; }
-  .hero-title { font-size: 30px; font-weight: 800; line-height: 1.25; letter-spacing: -0.6px; color: #fff; }
-  @media (min-width: 640px) { .hero { padding: 26px 28px 40px; } .hero-title { font-size: 34px; } }
-
-  .view { animation: viewIn 320ms var(--ease); }
-  @keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-  .content { padding: 22px 18px 8px; display: flex; flex-direction: column; gap: 26px; }
-  .section { display: flex; flex-direction: column; gap: 12px; }
-  .section-header { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
-  .section-header h2 { font-size: 17px; font-weight: 800; color: var(--text); letter-spacing: -0.2px; }
-  .link-btn {
-    font-size: 13px; font-weight: 700; color: var(--primary-green);
-    padding: 6px 10px; border-radius: 100px; transition: background 0.18s ease;
-  }
-  .link-btn:hover { background: rgba(23, 97, 60, 0.07); }
-  .link-btn:active { background: rgba(23, 97, 60, 0.12); }
-
-  /* STATUS CARD */
-  .status-card {
-    background: var(--white); border-radius: var(--radius-lg); padding: 22px;
-    box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 16px;
-  }
-  .status-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-  .status-icon {
-    width: 48px; height: 48px; border-radius: 16px;
-    background: linear-gradient(145deg, #E7F4EC, #CFEADB);
-    display: grid; place-items: center; color: var(--primary-green); flex-shrink: 0;
-  }
-  .status-icon svg { width: 24px; height: 24px; }
-  .status-card-title { font-size: 17px; font-weight: 800; color: var(--text); letter-spacing: -0.2px; margin-bottom: 4px; }
-  .status-card-desc { font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; font-weight: 500; }
-
-  .progress-wrap { display: flex; flex-direction: column; gap: 8px; }
-  .progress-bar { height: 10px; border-radius: 100px; background: #EAF0EA; overflow: hidden; }
-  .progress-fill {
-    height: 100%; border-radius: 100px;
-    background: linear-gradient(90deg, #2C9B63, #17613C);
-    transition: width 700ms var(--ease); width: 0%;
-  }
-  .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); font-weight: 600; }
-
-  /* GRID */
-  .trees-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  @media (min-width: 640px) { .trees-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
-  @media (min-width: 1000px) { .trees-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
-
-  .tree-card {
-    background: var(--white); border-radius: var(--radius-md); overflow: hidden;
-    text-align: right; box-shadow: var(--shadow-sm);
-    transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
-    display: flex; flex-direction: column; cursor: pointer;
-    border: 1px solid rgba(16, 37, 27, 0.03);
-  }
-  .tree-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-  .tree-card:active { transform: scale(0.975); }
-
-  .tree-card-image {
-    position: relative; width: 100%; aspect-ratio: 1 / 1;
-    background: linear-gradient(145deg, #DCE8DE, #B7D0BE); overflow: hidden;
-  }
-  .tree-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
-  .tree-card:hover .tree-card-image img { transform: scale(1.06); }
-
-  .tree-card-badge {
-    position: absolute; top: 10px; right: 10px; font-size: 10.5px; font-weight: 700;
-    padding: 5px 10px; border-radius: 100px; background: rgba(255,255,255,0.95);
-    color: var(--text); backdrop-filter: blur(6px);
-    display: flex; align-items: center; gap: 5px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    letter-spacing: -0.1px; white-space: nowrap;
-  }
-  .tree-card-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-  .badge-green { color: var(--secondary-green); }
-  .badge-yellow { color: var(--yellow); }
-  .badge-red { color: var(--red); }
-  .badge-dark { color: var(--black); }
-
-  .tree-card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
-  .tree-card-name { font-size: 15px; font-weight: 800; color: var(--text); letter-spacing: -0.2px; }
-  .tree-card-interval { font-size: 12.5px; color: var(--text-secondary); font-weight: 500; }
-
-  /* CTA */
-  .cta-card {
-    background: linear-gradient(135deg, #17613C 0%, #10251B 100%);
-    border-radius: var(--radius-lg); padding: 20px; color: #fff;
-    display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    box-shadow: 0 10px 26px rgba(16, 37, 27, 0.18); overflow: hidden; position: relative;
-  }
-  .cta-text { position: relative; }
-  .cta-title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; margin-bottom: 3px; }
-  .cta-desc { font-size: 12.5px; color: rgba(255,255,255,0.7); font-weight: 500; }
-  .btn-primary {
-    background: #fff; color: var(--primary-green); font-weight: 800; font-size: 13.5px;
-    padding: 12px 18px; border-radius: 100px; display: inline-flex; align-items: center; gap: 7px;
-    transition: transform 0.16s var(--ease); flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-  }
-  .btn-primary svg { width: 16px; height: 16px; }
-  .btn-primary:active { transform: scale(0.96); }
-
-  /* BACK BAR */
-  .back-bar { display: flex; align-items: center; gap: 10px; padding: 20px 18px 6px; }
-  .back-btn {
-    width: 42px; height: 42px; border-radius: 14px; background: var(--white);
-    display: grid; place-items: center; color: var(--text); box-shadow: var(--shadow-sm);
-    transition: transform 0.16s var(--ease); border: 1px solid rgba(16, 37, 27, 0.04);
-  }
-  .back-btn svg { width: 20px; height: 20px; }
-  .back-btn:active { transform: scale(0.94); background: #f2f5f1; }
-  .page-title { font-size: 20px; font-weight: 800; color: var(--text); letter-spacing: -0.3px; }
-  .page-subtitle { font-size: 12.5px; color: var(--text-secondary); font-weight: 500; margin-top: 2px; }
-
-  /* DETAIL */
-  .detail-hero {
-    margin: 0 18px; border-radius: var(--radius-lg); overflow: hidden; position: relative;
-    aspect-ratio: 4 / 3; background: linear-gradient(145deg, #DCE8DE, #A9C7B3);
-    box-shadow: var(--shadow-md);
-  }
-  .detail-hero img { width: 100%; height: 100%; object-fit: cover; }
-  .detail-hero-overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(16,37,27,0) 45%, rgba(16,37,27,0.85) 100%);
-    display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; gap: 8px; color: #fff;
-  }
-  .detail-hero-title { font-size: 26px; font-weight: 800; letter-spacing: -0.4px; }
-  .detail-status-pill {
-    align-self: flex-start; font-size: 11.5px; font-weight: 700;
-    padding: 6px 12px; border-radius: 100px; background: rgba(255,255,255,0.95);
-    display: inline-flex; align-items: center; gap: 6px; color: var(--text);
-  }
-  .detail-status-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-
-  .detail-body { padding: 20px 18px 8px; display: flex; flex-direction: column; gap: 16px; }
-  .detail-desc { font-size: 14px; line-height: 1.75; color: var(--text-secondary); font-weight: 500; padding: 0 4px; }
-
-  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .stat {
-    background: var(--white); border-radius: var(--radius-sm); padding: 14px;
-    box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px;
-    border: 1px solid rgba(16, 37, 27, 0.03);
-  }
-  .stat.full { grid-column: 1 / -1; }
-  .stat-icon {
-    width: 34px; height: 34px; border-radius: 12px;
-    background: #EAF4EE; color: var(--primary-green);
-    display: grid; place-items: center;
-  }
-  .stat-icon svg { width: 18px; height: 18px; }
-  .stat-icon.amber { background: #FBF1DC; color: var(--amber); }
-  .stat-label { font-size: 11.5px; color: var(--text-secondary); font-weight: 600; }
-  .stat-value { font-size: 13.5px; color: var(--text); font-weight: 700; letter-spacing: -0.1px; line-height: 1.5; }
-
-  /* HARVEST CARD (لليمون بس) */
-  .harvest-card {
-    background: linear-gradient(150deg, #FBF6EA 0%, #F5E7C5 100%);
-    border-radius: var(--radius-lg);
-    padding: 18px;
-    border: 1px solid rgba(201, 138, 43, 0.18);
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    box-shadow: 0 4px 18px rgba(201, 138, 43, 0.08);
-  }
-  .harvest-card-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  }
-  .harvest-card-icon {
-    width: 44px; height: 44px; border-radius: 14px;
-    background: linear-gradient(145deg, #F7E7C6, #EFD398);
-    color: var(--amber); display: grid; place-items: center;
-    flex-shrink: 0;
-  }
-  .harvest-card-icon svg { width: 22px; height: 22px; }
-  .harvest-card-title { font-size: 15.5px; font-weight: 800; color: #6E4A14; letter-spacing: -0.2px; }
-  .harvest-card-sub { font-size: 12.5px; color: #8A6420; font-weight: 600; margin-top: 3px; }
-
-  .harvest-stats {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-  }
-  .harvest-stat {
-    background: rgba(255,255,255,0.7);
-    border-radius: 14px; padding: 12px;
-    display: flex; flex-direction: column; gap: 3px;
-    border: 1px solid rgba(201, 138, 43, 0.10);
-  }
-  .harvest-stat-label { font-size: 11px; color: #8A6420; font-weight: 600; }
-  .harvest-stat-value { font-size: 15px; color: #6E4A14; font-weight: 800; letter-spacing: -0.2px; }
-
-  .harvest-badge-due {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 11.5px; font-weight: 700;
-    padding: 6px 12px; border-radius: 100px;
-    background: #6E4A14; color: #fff;
-  }
-  .harvest-badge-due::before {
-    content: ''; width: 6px; height: 6px; border-radius: 50%; background: #F7E7C6;
-  }
-
-  /* ACTIONS */
-  .actions-row { display: flex; gap: 10px; margin-top: 2px; }
-  .btn-water {
-    flex: 1;
-    background: linear-gradient(135deg, #2C9B63 0%, #17613C 100%);
-    color: #fff; font-weight: 800; font-size: 14.5px;
-    padding: 17px 18px; border-radius: 20px;
-    display: flex; align-items: center; justify-content: center; gap: 9px;
-    box-shadow: 0 10px 24px rgba(23, 97, 60, 0.28);
-    transition: transform 0.16s var(--ease), box-shadow 0.16s ease;
-  }
-  .btn-water svg { width: 19px; height: 19px; }
-  .btn-water:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(23, 97, 60, 0.34); }
-  .btn-water:active { transform: scale(0.98); }
-
-  .btn-harvest {
-    flex: 1;
-    background: linear-gradient(135deg, #C98A2B 0%, #8A5A14 100%);
-    color: #fff;
-    font-weight: 800; font-size: 14.5px;
-    padding: 17px 18px; border-radius: 20px;
-    display: flex; align-items: center; justify-content: center; gap: 9px;
-    box-shadow: 0 10px 24px rgba(201, 138, 43, 0.28);
-    transition: transform 0.16s var(--ease), box-shadow 0.16s ease;
-  }
-  .btn-harvest svg { width: 19px; height: 19px; }
-  .btn-harvest:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(201, 138, 43, 0.34); }
-  .btn-harvest:active { transform: scale(0.98); }
-
-  /* HISTORY */
-  .history-section { margin-top: 12px; padding: 0 4px; }
-  .history-title {
-    font-size: 17px; font-weight: 800; color: var(--text);
-    letter-spacing: -0.2px; margin-bottom: 12px; padding: 0 4px;
-  }
-  .history-list { display: flex; flex-direction: column; gap: 8px; }
-
-  .history-item {
-    background: var(--white); border-radius: var(--radius-sm); padding: 14px;
-    display: flex; align-items: center; gap: 12px;
-    box-shadow: var(--shadow-sm); border: 1px solid rgba(16, 37, 27, 0.03);
-  }
-  .history-icon {
-    width: 36px; height: 36px; border-radius: 12px;
-    background: linear-gradient(145deg, #E7F4EC, #CFEADB);
-    color: var(--primary-green); display: grid; place-items: center; flex-shrink: 0;
-  }
-  .history-icon.amber { background: linear-gradient(145deg, #FBF1DC, #F5E0B3); color: var(--amber); }
-  .history-icon svg { width: 17px; height: 17px; }
-  .history-text { display: flex; flex-direction: column; gap: 3px; flex: 1; }
-  .history-main { font-size: 13.5px; font-weight: 700; color: var(--text); }
-  .history-time { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
-  .history-weight {
-    font-size: 12.5px; font-weight: 800; color: var(--amber);
-    background: #FBF1DC; padding: 4px 10px; border-radius: 100px;
-    flex-shrink: 0;
-  }
-
-  .empty-state {
-    background: var(--white); border-radius: var(--radius-sm); padding: 28px 18px;
-    text-align: center; color: var(--text-secondary); font-size: 13.5px; font-weight: 500;
-    box-shadow: var(--shadow-sm); border: 1px dashed rgba(16, 37, 27, 0.08);
-  }
-
-  /* BOTTOM NAV */
-  .bottom-nav {
-    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 100%; max-width: var(--app-max);
-    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-    display: flex; justify-content: space-around; gap: 6px;
-    background: rgba(255, 255, 255, 0.82);
-    backdrop-filter: saturate(180%) blur(22px);
-    -webkit-backdrop-filter: saturate(180%) blur(22px);
-    border-top: 1px solid var(--line); z-index: 100;
-  }
-  .nav-item {
-    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
-    padding: 9px 8px; border-radius: 16px; color: var(--text-secondary);
-    font-size: 11px; font-weight: 700;
-    transition: color 0.2s ease, background 0.2s ease, transform 0.18s var(--ease);
-    letter-spacing: 0.2px;
-  }
-  .nav-item svg { width: 22px; height: 22px; transition: transform 0.2s var(--ease); }
-  .nav-item:active { transform: scale(0.96); }
-  .nav-item.active { color: var(--primary-green); background: rgba(23, 97, 60, 0.08); }
-  .nav-item.active svg { transform: translateY(-1px); }
-
-  /* TOAST */
-  .toast-container {
-    position: fixed; left: 50%; bottom: calc(110px + env(safe-area-inset-bottom));
-    transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px;
-    z-index: 500; pointer-events: none; width: calc(100% - 40px); max-width: 360px; align-items: center;
-  }
-  .toast {
-    background: var(--dark-green); color: #fff; padding: 13px 20px; border-radius: 100px;
-    display: inline-flex; align-items: center; gap: 10px;
-    font-size: 13.5px; font-weight: 700;
-    box-shadow: 0 14px 36px rgba(16, 37, 27, 0.32);
-    opacity: 0; transform: translateY(16px) scale(0.96);
-    transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
-    letter-spacing: -0.1px;
-  }
-  .toast.show { opacity: 1; transform: translateY(0) scale(1); }
-  .toast.amber { background: #6E4A14; }
-  .toast-icon {
-    width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,0.14);
-    display: grid; place-items: center; flex-shrink: 0;
-  }
-  .toast-icon svg { width: 12px; height: 12px; }
-
-  /* HARVEST SHEET (Modal لاختيار كمية الحصاد) */
-  .sheet-overlay {
-    position: fixed; inset: 0; background: rgba(16, 37, 27, 0.45);
-    z-index: 1000; opacity: 0; pointer-events: none;
-    transition: opacity 0.25s var(--ease);
-    backdrop-filter: blur(4px);
-  }
-  .sheet-overlay.show { opacity: 1; pointer-events: auto; }
-
-  .sheet {
-    position: fixed; bottom: 0; left: 50%;
-    transform: translateX(-50%) translateY(100%);
-    width: 100%; max-width: var(--app-max);
-    background: #fff;
-    border-radius: 28px 28px 0 0;
-    padding: 14px 20px calc(24px + env(safe-area-inset-bottom));
-    z-index: 1001;
-    transition: transform 0.32s var(--ease);
-    box-shadow: 0 -12px 40px rgba(16, 37, 27, 0.18);
-    max-height: 85vh;
-    overflow-y: auto;
-  }
-  .sheet.show { transform: translateX(-50%) translateY(0); }
-
-  .sheet-handle {
-    width: 42px; height: 4px; border-radius: 100px;
-    background: #E0E6E1; margin: 0 auto 18px;
-  }
-
-  .sheet-title {
-    font-size: 19px; font-weight: 800; color: var(--text);
-    letter-spacing: -0.3px; margin-bottom: 4px;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .sheet-title-icon {
-    width: 38px; height: 38px; border-radius: 12px;
-    background: linear-gradient(145deg, #F7E7C6, #EFD398);
-    color: var(--amber); display: grid; place-items: center;
-    flex-shrink: 0;
-  }
-  .sheet-title-icon svg { width: 20px; height: 20px; }
-  .sheet-sub {
-    font-size: 13px; color: var(--text-secondary); font-weight: 500;
-    margin-bottom: 18px; padding-right: 48px;
-  }
-
-  .weight-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-  @media (min-width: 420px) { .weight-grid { grid-template-columns: repeat(4, 1fr); } }
-
-  .weight-btn {
-    background: #F4F6F1;
-    border: 1.5px solid transparent;
-    border-radius: 16px;
-    padding: 14px 8px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    transition: all 0.18s var(--ease);
-    min-height: 68px;
-  }
-  .weight-btn:hover { background: #EAF4EE; border-color: rgba(201, 138, 43, 0.25); }
-  .weight-btn:active { transform: scale(0.96); }
-  .weight-btn-value {
-    font-size: 15px; font-weight: 800; color: var(--text);
-    letter-spacing: -0.2px;
-  }
-  .weight-btn-label {
-    font-size: 11px; color: var(--text-secondary); font-weight: 600;
-  }
-
-  .sheet-cancel {
-    width: 100%;
-    padding: 15px;
-    border-radius: 16px;
-    background: #F4F6F1;
-    color: var(--text-secondary);
-    font-weight: 700;
-    font-size: 14px;
-    transition: background 0.18s ease;
-  }
-  .sheet-cancel:hover { background: #EAF0EA; }
-  .sheet-cancel:active { transform: scale(0.98); }
+:root{--ink:#070a18;--navy:#111a3a;--blue:#5b7fc7;--plum:#8b6fb0;--cream:#f2e6c9;--gold:#eaa645;--px:Handjet,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--cream);font:400 clamp(15px,4.2vw,17px)/1.8 'IBM Plex Sans Arabic',system-ui,sans-serif}
+#app{position:fixed;inset:0;max-width:480px;margin:auto;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--navy)}
+canvas{image-rendering:pixelated}
+#sky,#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:5}
+.scene{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;text-align:center;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 56px) 24px calc(env(safe-area-inset-bottom) + 74px)}
+.scene.on{display:flex}
+.scene>*{flex-shrink:0;max-width:100%;animation:in 1.3s ease both;animation-delay:var(--d,0s)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.paused .scene *{animation-play-state:paused!important}
+h1,h2{font:700 clamp(30px,9vw,44px)/1.25 var(--px);text-wrap:balance}
+.big{font:700 clamp(100px,34vw,160px)/1 var(--px);color:var(--gold);text-shadow:4px 4px 0 var(--plum),8px 8px 0 var(--ink)}
+button{font:700 20px var(--px);color:var(--cream);background:var(--navy);border:0;min-width:44px;min-height:44px;padding:6px 16px;cursor:pointer;box-shadow:0 -3px var(--blue),0 3px var(--blue),-3px 0 var(--blue),3px 0 var(--blue)}
+button.main{background:var(--gold);color:var(--ink);box-shadow:0 -3px var(--cream),0 3px var(--cream),-3px 0 var(--cream),3px 0 var(--cream)}
+button:hover{filter:brightness(1.2)}button:active{translate:0 2px}
+:focus-visible{outline:2px dashed var(--gold);outline-offset:6px}
+#bars{position:absolute;z-index:8;top:calc(env(safe-area-inset-top) + 10px);inset-inline:12px;display:flex;gap:4px}
+#bars i{flex:1;height:5px;background:#f2e6c933}#bars b{display:block;height:100%;width:0;background:var(--cream)}
+nav{position:absolute;z-index:8;bottom:calc(env(safe-area-inset-bottom) + 12px);inset-inline:14px;display:grid;grid-template-columns:1fr auto 1fr;justify-items:start;gap:8px;direction:rtl}
+#next{justify-self:end}
+nav button{font-size:18px;padding:4px 10px}
+#vol{width:60px;accent-color:var(--gold)}
+.sprites{display:flex;align-items:center;gap:0;width:100%;justify-content:center;direction:ltr}
+.sprites svg{width:80px;animation:bob 1.6s steps(2) infinite}
+.link{flex:1;max-width:120px;height:6px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 14px);animation:flow .6s linear infinite}
+@keyframes flow{to{background-position:14px 0}}@keyframes bob{50%{transform:translateY(-5px)}}
+.land{width:100%;height:36px;background:#2f4a4a;clip-path:polygon(0 60%,15% 60%,15% 30%,30% 30%,30% 70%,55% 70%,55% 0,70% 0,70% 50%,85% 50%,85% 20%,100% 20%,100% 100%,0 100%)}
+.line{border-inline-start:4px solid var(--gold);padding-inline-start:14px;text-align:start}
+#level{font:700 30px var(--px)}
+.xp{width:240px;height:22px;border:3px solid var(--cream);padding:2px}
+.xp b{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--blue) 0 10px,var(--navy) 10px 12px);transition:width .9s steps(10)}
+#cake{width:min(300px,80vw,44vh);cursor:pointer;touch-action:none}
+.glow #cake{filter:drop-shadow(0 0 18px #eaa64588)}
+.card{background:var(--cream);color:var(--ink);padding:20px;line-height:2;box-shadow:6px 6px 0 var(--plum);text-align:start;white-space:pre-line}
+#secret{position:absolute;z-index:7;top:calc(env(safe-area-inset-top) + 24px);left:14px;background:none;box-shadow:none;color:var(--gold);animation:bob 2s steps(3) infinite}
+#toast{position:absolute;z-index:9;bottom:90px;inset-inline:24px;background:var(--ink);border:3px solid var(--gold);padding:12px;text-align:center;display:none}
+#gate{z-index:10;background:var(--ink)}
+#app{--gap:clamp(20px,3.8vh,34px)}
+.scene{gap:var(--gap);padding-inline:30px;padding-bottom:calc(env(safe-area-inset-bottom) + 92px);text-shadow:0 2px 0 #070a18,0 0 6px #070a18}
+.card,button{text-shadow:none}
+.land{margin-top:calc(-1 * var(--gap))}
+.line{padding-block:4px}
+#mems p{margin-top:12px}
+#gate{background:none}
+#app:has(#gate.on) :is(nav,#bars,#secret){visibility:hidden}
+#record{position:relative;width:min(260px,70vw,38vh);cursor:pointer}
+#disc{display:block;width:100%;animation:turn 2.4s linear infinite paused}
+#app #disc.spin{animation-play-state:running!important}
+#arm{position:absolute;top:-4%;right:2%;width:7px;height:52%;background:var(--cream);box-shadow:3px 3px 0 var(--ink);transform-origin:top;rotate:-12deg;transition:rotate .5s steps(5)}
+#arm::after{content:'';position:absolute;bottom:-8px;left:-5px;width:17px;height:20px;background:var(--gold)}
+#record.on #arm{rotate:30deg}
+@keyframes turn{to{transform:rotate(360deg)}}
+#cakeScene h2{margin-top:36px}
+.pix{width:min(100%,380px)}
+.tags{display:flex;justify-content:space-between;width:min(100%,380px);direction:ltr;font:700 21px var(--px);margin-bottom:calc(8px - var(--gap))}
+.tags span{background:var(--ink);padding:0 8px;border-bottom:3px solid var(--gold)}
+#win{font-weight:600}
+#app .stat{width:min(100%,320px);border-inline-start:4px solid var(--gold);background:#070a18cc;padding:8px 16px;text-align:start}
+.stat b{display:block;font:700 clamp(38px,11vw,54px)/1.1 var(--px);color:var(--gold)}
+#ticket{position:relative;width:min(100%,330px);aspect-ratio:1/1;background:var(--cream);color:var(--ink);text-shadow:none;box-shadow:6px 6px 0 var(--plum)}
+#ticket div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;line-height:1.5}
+#prize{font-size:clamp(24px,7vw,30px)!important}
+#hand svg{display:block;height:min(135px,34vw);transform-origin:bottom}
+#ticket.won #hand svg{animation:taunt 2s ease-in-out infinite}
+@keyframes taunt{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg) scale(1.12)}}
+#prize{font:700 clamp(34px,10vw,46px)/1.2 var(--px)}
+#scratch{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<main id="app">
+<canvas id="sky"></canvas>
+<div id="bars"></div>
+<button id="secret" aria-label="نجمة سرية">✦</button>
 
-<div class="app" id="app">
-  <main id="views" aria-live="polite"></main>
-</div>
+<section class="scene">
+ <h2>مش كل الناس اللي بنقابلها في حياتنا بتفضل مجرد صدفة...</h2>
+ <p style="--d:2.4s">في ناس بتبدأ معاها حكاية من غير ما نخطط، وتفضل الحكاية دي واحدة من أحلى تفاصيل حياتنا.</p>
+ <p style="--d:5s;color:var(--gold)">والنهارده... الحكاية دي بتحتفل بواحد كمل <span data-age></span> سنة.</p>
+</section>
 
-<nav class="bottom-nav" id="bottomNav" aria-label="التنقل الرئيسي"></nav>
-<div class="toast-container" id="toastContainer"></div>
+<section class="scene">
+ <p id="level" aria-live="polite"></p>
+ <div class="big" id="num"></div>
+ <div class="xp"><b id="xp"></b></div>
+ <h2 id="unlock"></h2>
+</section>
 
-<div class="sheet-overlay" id="sheetOverlay"></div>
-<div class="sheet" id="harvestSheet" role="dialog" aria-modal="true"></div>
+<section class="scene">
+ <h2>مين كان يتخيل إن لعبة واحدة ممكن تبدأ حكاية صداقة؟</h2>
+ <canvas class="pix" id="lobby" width="128" height="80" style="--d:1.2s"></canvas>
+ <p style="--d:2.2s" id="met"></p>
+ <div class="line" style="--d:3.4s"><h2 id="year"></h2><p id="metAge"></p></div>
+</section>
+
+<section class="scene">
+ <h2>ماتش الحسم</h2>
+ <div class="tags"><span>يوسف العلق</span><span>مؤمن البرنس</span></div>
+ <canvas class="pix" id="arena" width="128" height="90"></canvas>
+ <p id="feed" aria-live="polite">مستعد للخسارة؟</p>
+ <div class="card" id="win" hidden>المبرمج مش بيموت يا علق انا مبرمج اللعبة اني اكسب واسطة!</div>
+ <button class="main" id="fight">دوس علشان تبدأ الماتش</button>
+</section>
+
+<section class="scene" id="cakeScene">
+ <h2>استنى... دي التورتة بتاعتك!</h2>
+ <canvas id="cake" width="128" height="136" role="button" tabindex="0" aria-label="التورتة، اضغط عليها"></canvas>
+ <p id="cakeMsg" style="--d:1.2s" aria-live="polite">مكنتش عارف أجيبلك تورتة بجد، فقولت أعملك واحدة مخصوص هنا. دوس عليها.</p>
+ <button class="main" id="blow">اتمنى أمنية وانفخ الشمع</button>
+</section>
+
+<section class="scene" id="songScene">
+ <h2>اغنيتك يا عرص!</h2>
+ <div id="record" style="--d:.4s"><canvas id="disc" width="64" height="64"></canvas><span id="arm"></span></div>
+ <p style="--d:.8s">الاغنية اللي قرفني بيها</p>
+ <button class="main" id="song" style="--d:1.2s">شغّل الأغنية</button>
+</section>
+
+<section class="scene">
+ <h2>حصاد <span data-age></span> سنة</h2>
+ <div class="stat" style="--d:.5s"><b data-n="228"></b><span>شهر وانت منورنا يبضان</span></div>
+ <div class="stat" style="--d:1.6s"><b data-n="6940"></b><span>يوم، والنهارده أبضن قصدي أحلى يوم</span></div>
+ <div class="stat" style="--d:2.7s"><b data-n="19"></b><span>شمعة نورت عشانك يعلق</span></div>
+ <div class="stat" style="--d:3.8s"><b>∞</b><span>مرات بتختفي و مش بتسأل عليا</span></div>
+</section>
+
+<section class="scene">
+ <h2>امسح واكسب</h2>
+ <p style="--d:.4s">هديتك مستخبية هنا، خربش بصباعك</p>
+ <div id="ticket" style="--d:.8s"><div><span id="hand"></span><b id="prize">احلي بعبوص في حياتك ده ولا ايه؟</b><span>من مؤمن البرنس بكل حب</span></div><canvas id="scratch" width="150" height="150" tabindex="0" aria-label="امسح عشان تشوف الهدية"></canvas></div>
+</section>
+
+<section class="scene">
+ <h2 id="to"></h2>
+ <div class="card" id="letter" style="--d:.5s"></div>
+ <button id="memBtn" style="--d:1s">افتح صندوق الذكريات</button>
+ <div id="mems" hidden></div>
+</section>
+
+<section class="scene" id="finale">
+ <div class="big" data-age></div>
+ <h1 style="--d:.5s">كل سنة وانت طيب يا يوسف!</h1>
+ <p style="--d:1.2s" id="final"></p>
+ <h2 style="--d:2.2s">لسه في حكايات كتير جاية...</h2>
+ <button class="main" id="replay" style="--d:3s">عيد الحكاية من الأول</button>
+</section>
+
+<canvas id="fx"></canvas>
+<div id="toast" role="status"></div>
+<nav>
+ <button id="prev">السابق</button>
+ <button id="pause">وقّف</button>
+ <button id="next">التالي</button>
+</nav>
+<section class="scene on" id="gate">
+ <div class="big" data-age></div>
+ <h2>في هدية مستنياك</h2>
+ <button class="main" id="start">ابدأ الحكاية</button>
+</section>
+</main>
 
 <script>
-/* =========================================================
-   ICONS
-   ========================================================= */
-const ICONS = {
-  home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.7V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.7"/></svg>`,
-  plant: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V13"/><path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 13c0-4-3-7-7-7 0 4 3 7 7 7z"/></svg>`,
-  leaf: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c0 9-5 14-14 14a5 5 0 0 1-2-9c2-4 6-5 16-5z"/><path d="M4 20c4-4 8-8 16-16"/></svg>`,
-  droplet: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 7 6 11a6 6 0 1 1-12 0c0-4 6-11 6-11z"/></svg>`,
-  back: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>`,
-  clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
-  calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18"/><path d="M8 3v4M16 3v4"/></svg>`,
-  basket: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-1.5 10a2 2 0 0 1-2 1.7H6.5a2 2 0 0 1-2-1.7L3 9z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/><path d="M8.5 13v3M15.5 13v3"/></svg>`,
-  scale: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M4 21h16"/><path d="M6 9h12l-2 9a2 2 0 0 1-2 1.6h-4A2 2 0 0 1 8 18z"/><circle cx="12" cy="6" r="2"/></svg>`,
-  check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>`
+const CONFIG={
+ name:'يوسف',                     // اسم صاحبك
+ birthday:'2007-12-24',
+ friendshipDate:'',                // 'YYYY-MM-DD' لو عارف اليوم بالظبط
+ friendshipYear:2024,
+ message:'كل سنة وانت طيب يا صاحبي.\nمبسوط إن اللعبة عرفتني بيك، ومبسوط أكتر إني شايفك بتكمل ١٩ سنة.\nأتمنى السنة الجديدة تكون خفيفة عليك، وتجيبلك اللي نفسك فيه، وتفضل زي ما انت.',
+ finalMessage:'مبروك السنة الجديدة. خليك فاكر إن ليك صاحب فرحان بيك.',
+ music:['kickof.mp3','kickof.m4a','kickof'],
+ song:'06.Ahwak.mp3',
+ memories:['[اكتب هنا أول ذكرى]','[اكتب هنا موقف ضحكتوا عليه]']
 };
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const app=$('#app'),scenes=$$('.scene:not(#gate)'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const DUR=[17,12,16,0,0,0,0,0,0,0];
 
-/* =========================================================
-   DATA — الشجر بأسماء واضحة ووصف مفصّل
-   ========================================================= */
-const STORAGE_KEY = 'hadiqati.v5';
-const DAY_MS = 24 * 60 * 60 * 1000;
-const LEMON_HARVEST_INTERVAL = 8; // كل ٨ أيام يذكّرك تحصد الليمون
+/* age */
+const ageOn=d=>{const b=new Date(CONFIG.birthday+'T00:00'),a=d.getFullYear()-b.getFullYear();return d<new Date(d.getFullYear(),b.getMonth(),b.getDate())?a-1:a};
+const b=new Date(CONFIG.birthday+'T00:00'),AGE=ageOn(new Date(2026,b.getMonth(),b.getDate()));
+const exact=CONFIG.friendshipDate?new Date(CONFIG.friendshipDate+'T00:00'):null,year=exact?exact.getFullYear():CONFIG.friendshipYear;
+$$('[data-age]').forEach(e=>e.textContent=AGE);
+$('#met').textContent=`آخر ${year}... ببجي كانت السبب في إننا نتعرف على بعض.`;
+$('#year').textContent=`${year}، البداية`;
+$('#metAge').textContent=exact?`كان عندك ${ageOn(exact)} سنة.`:`كان عندك تقريباً ${ageOn(new Date(year,9,1))} سنة.`;
+$('#to').textContent=`ليك يا ${CONFIG.name}`;
+$('#letter').textContent=CONFIG.message;
+$('#final').textContent=CONFIG.finalMessage;
+CONFIG.memories.forEach(m=>{const p=document.createElement('p');p.textContent=m;$('#mems').append(p)});
 
-const TREES_SEED = [
-  {
-    id: 'orange',
-    name: 'البرتقان',
-    interval: 4,
-    description: 'شجرة برتقان كبيرة بأوراق خضرا لامعة، وثمار برتقان مستديرة. عايزة سقاية منتظمة كل ٤ أيام، وبلاش تغرق التراب عشان الجذور ما تتخنقش.',
-    image: 'https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=900&q=80',
-    daysAgo: 5
-  },
-  {
-    id: 'lemon',
-    name: 'الليمون',
-    interval: 4,
-    description: 'شجرة ليمون متوسطة الحجم، أوراقها فيها رایحة ليمون مميزة، وثمارها صفرا بلمعة. محتاجة سقاية منتظمة كل ٤ أيام، ولها موسم حصاد كل ٨ أيام.',
-    image: 'https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=900&q=80',
-    harvestInterval: LEMON_HARVEST_INTERVAL,
-    harvestSeason: 'من نوفمبر لـ فبراير',
-    daysAgo: 3
-  },
-  {
-    id: 'mango',
-    name: 'المانجا',
-    interval: 6,
-    description: 'شجرة مانجا كبيرة بأوراق طويلة عريضة، وثمارها بتبقى خضرا بتتحول للأصفر. بتحتاج سقاية غزيرة كل ٦ أيام، واسقيها لما الطبقة العليا من التراب تنشف.',
-    image: 'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=900&q=80',
-    daysAgo: 4
-  },
-  {
-    id: 'pear',
-    name: 'الكمترى',
-    interval: 5,
-    description: 'شجرة كمترى متوسطة، أوراقها خضرا مدببة، وثمارها بتبقى خضرا بتبقى صفرا لما تنضج. بتتحمل العطش شوية، فسقاية كل ٥ أيام مناسبة ليها.',
-    image: 'https://images.unsplash.com/photo-1514756331096-242fdeb70d4a?auto=format&fit=crop&w=900&q=80',
-    daysAgo: 4
-  },
-  {
-    id: 'succulent',
-    name: 'النبات العصاري (الصبار)',
-    interval: 14,
-    description: 'نبات صغير في أصيص، ورقاته سميكة وطرية ومخزّنة الميّة جواها، وسيقانه قايمة. لونه أخضر فاتح وأحيانًا فيه خطوط حمرا على الحواف. اسقيه كل أسبوعين بس، وبلاش تزوّد عشان ما يعفنش.',
-    image: 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=80',
-    daysAgo: 10
-  },
-  {
-    id: 'hedge',
-    name: 'شجيرة السياج',
-    interval: 3,
-    description: 'شجيرة كثيفة بأوراق خضرا صغيرة متراصة، بتتشكّل على شكل سياج أو حيطة خضرا، بتستخدَم لتحديد الحديقة أو تخبّي المكان. محتاجة سقاية كل ٣ أيام وتشذيب كل فترة عشان تفضل كثيفة.',
-    image: 'https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=900&q=80',
-    daysAgo: 4
-  },
-  {
-    id: 'climber',
-    name: 'النبات المتسلق',
-    interval: 5,
-    description: 'نبات بيتسلّق الجدار أو السلك، أوراقه صغيرة خضرا متشابكة وبيكبر بسرعة. ساعات أوراقه بتصفر لما الشمس تكون قوية، فخد بالك من السقاية كل ٥ أيام.',
-    image: 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80',
-    daysAgo: 7
-  }
-];
+/* audio */
+const music=new Audio();let track=0,wantMusic=true,fadeId,ac;
+music.loop=true;music.preload='auto';
+music.onerror=()=>{if(++track<CONFIG.music.length){music.src=CONFIG.music[track];if(wantMusic&&started)play()}else{toast('ملف المزيكا مش موجود جنب الصفحة')}};
+music.src=CONFIG.music[0];
+function fade(to,done){clearInterval(fadeId);const from=music.volume;let i=0;fadeId=setInterval(()=>{music.volume=Math.min(1,Math.max(0,from+(to-from)*++i/20));if(i>=20){clearInterval(fadeId);done&&done()}},50)}
+function play(){music.volume=0;music.play().then(()=>fade(.6)).catch(()=>{})}
+function beep(...notes){if(!ac)return;notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.04,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.13)})}
 
-/* أوزان الحصاد المتاحة */
-const WEIGHT_OPTIONS = [
-  { value: 0.25, label: 'ربع كيلو', shortLabel: 'ربع' },
-  { value: 0.5,  label: 'نص كيلو',  shortLabel: 'نص' },
-  { value: 0.75, label: 'تلات أرباع', shortLabel: '٣/٤' },
-  { value: 1,    label: 'كيلو',      shortLabel: '1' },
-  { value: 1.5,  label: 'كيلو ونص',  shortLabel: '1.5' },
-  { value: 2,    label: 'اتنين كيلو', shortLabel: '2' },
-  { value: 3,    label: 'تلاتة كيلو', shortLabel: '3' },
-  { value: 4,    label: 'أربعة كيلو', shortLabel: '4' },
-  { value: 5,    label: 'خمسة كيلو',  shortLabel: '5' }
-];
+/* story engine */
+let cur=0,time=0,paused=false,started=false,timers=[];
+const bars=scenes.map(()=>{const i=document.createElement('i');i.innerHTML='<b></b>';$('#bars').append(i);return i.firstChild});
+function setPause(v){paused=v;app.classList.toggle('paused',v);$('#pause').textContent=v?'كمّل':'وقّف'}
+/* scene timeline that respects pause */
+const later=(ms,fn)=>timers.push({at:ms/1000,fn});
+function go(n){
+ if(n<0||n>=scenes.length)return;
+ cur=n;time=0;if(n===3)resetMatch();timers=[];parts=[];setPause(false);
+ scenes.forEach((s,i)=>s.classList.toggle('on',i===n));scenes[n].scrollTop=0;
+ bars.forEach((x,i)=>x.style.width=i<n?'100%':'0');
+ $('#toast').style.display='none';
+ if(!calm)wipe=1;
+ beep(330,440);
+ if(n===1)levels();
+ if(n===5){clearInterval(fadeId);music.pause()}
+ else{if(!tune.paused)tune.pause();if(wantMusic&&music.paused)play()}
+ if(n===7)cover();
+ if(n===9){beep(523,659,784,1046);for(let i=0;i<8;i++)later(i*700,firework)}
+}
+function levels(){
+ const set=(l,pct)=>{$('#level').textContent='سنة '+l;$('#num').textContent=l;$('#xp').style.width=pct+'%'};
+ $('#unlock').textContent='';set(AGE-3,10);
+ [1,2,3].forEach(i=>later(i*1500,()=>{set(AGE-3+i,10+i*30);beep(440+i*110,660+i*110);burst(W/2,H*.4,i*15);if(i===3)$('#unlock').textContent=`كملت ${AGE} سنة: سنة جديدة بدأت`}));
+}
+$('#start').onclick=()=>{started=true;try{ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}play();$('#gate').classList.remove('on');go(0)};
+$('#next').onclick=()=>go(cur+1);$('#prev').onclick=()=>go(cur-1);
+$('#pause').onclick=()=>setPause(!paused);
+$('#replay').onclick=()=>{lit=true;cakeReset();go(0)};
+let down;
+app.addEventListener('pointerdown',e=>down=e.target.closest('button,input,#cake,#record,#scratch,#gate')?null:{x:e.clientX,y:e.clientY,t:Date.now(),was:paused});
+app.addEventListener('pointerup',e=>{
+ if(!down||!started)return;
+ const dx=e.clientX-down.x,dy=e.clientY-down.y,r=app.getBoundingClientRect();
+ if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(cur+(dx>0?1:-1));
+ else if(Math.abs(dy)<12&&Date.now()-down.t<350)go(cur+((e.clientX-r.left)<r.width*.7?1:-1));
+ down=null});
+addEventListener('keydown',e=>{if(!started)return;if(e.key==='ArrowLeft')go(cur+1);if(e.key==='ArrowRight')go(cur-1)});
+document.addEventListener('visibilitychange',()=>{if(!started)return;if(document.hidden){setPause(true);music.pause();tune.pause()}else if(wantMusic&&cur!==5)play()});
 
-const state = {
-  view: 'home',
-  treeId: null,
-  trees: [],
-  nav: [{ view: 'home', treeId: null }]
-};
+/* surprises */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3500)}
+$('#secret').onclick=()=>{setPause(true);toast(`سر صغير: النجمة دي ليك يا ${CONFIG.name}. كمّل، لسه في مفاجآت.`);burst(30,30,20);beep(880,1175)};
+$('#memBtn').onclick=()=>{$('#mems').hidden=!$('#mems').hidden;beep(660,880)};
 
-/* =========================================================
-   PERSISTENCE
-   ========================================================= */
-function seedTrees() {
-  return TREES_SEED.map(t => {
-    const history = [];
-    for (let i = 0; i < 3; i++) {
-      const ts = new Date(Date.now() - (t.daysAgo + i * t.interval) * DAY_MS).toISOString();
-      history.push({ timestamp: ts });
-    }
-    return {
-      id: t.id,
-      name: t.name,
-      interval: t.interval,
-      description: t.description,
-      image: t.image,
-      harvestInterval: t.harvestInterval || null,
-      harvestSeason: t.harvestSeason || null,
-      lastWatering: history[0].timestamp,
-      history,
-      lastHarvest: null,
-      harvestHistory: []
-    };
-  });
+/* cake: low-res 3D render */
+const ck=$('#cake').getContext('2d');let lit=true,spin=0,drag=null,moved=false;
+const R=(x,y,w,h,c)=>{ck.fillStyle=c;ck.fillRect(Math.round(x),Math.round(y),w,h)};
+function tier(y,r,h,shades){
+ for(let x=-r;x<=r;x++){const u=x/r,e=Math.sqrt(1-u*u)*r*.3,s=shades[u<-.6?1:u<.1?0:u<.65?1:2];
+  R(64+x,y,1,h+e,s);
+  const drip=6+Math.sin(Math.asin(u)*9+spin*9)*4;R(64+x,y,1,e+Math.max(2,drip),u>.65?'#cdbb98':'#f2e6c9');
+  R(64+x,y+h+e-3,1,3,'#8b6fb0')}
+ ck.fillStyle='#fff4d8';ck.beginPath();ck.ellipse(64,y,r,r*.3,0,0,7);ck.fill();
+}
+function drawCake(t){
+ ck.clearRect(0,0,128,136);
+ ck.fillStyle='#46506e';ck.beginPath();ck.ellipse(64,122,62,13,0,0,7);ck.fill();
+ tier(96,54,20,['#5b7fc7','#46639f','#32487a']);
+ tier(76,42,18,['#8b6fb0','#705991','#544370']);
+ tier(58,31,16,['#5b7fc7','#46639f','#32487a']);
+ for(let i=0;i<14;i++){const a=i*.45+spin;if(Math.sin(a)>0)R(64+Math.cos(a)*42,102+Math.sin(a)*14,3,3,i%2?'#eaa645':'#f2e6c9')}
+ Array.from({length:AGE},(_,i)=>i*6.283/AGE+spin).sort((a,c)=>Math.sin(a)-Math.sin(c)).forEach((a,i)=>{
+  const x=63+Math.cos(a)*25,y=58+Math.sin(a)*7;
+  R(x,y-11,2,11,i%2?'#eaa645':'#8b6fb0');
+  if(lit){const f=calm?0:(Math.floor(t/130)+i)%2;R(x,y-16-f,2,4+f,'#eaa645');R(x,y-14,2,2,'#fff4d8')}
+  else R(x+(Math.floor(t/300+i)%2),y-15,1,2,'#9aa3bd');
+ });
+}
+function cakeReset(){$('#blow').textContent=lit?'اتمنى أمنية وانفخ الشمع':'ولّع الشمع تاني';$('#cakeScene').classList.remove('glow')}
+function celebrate(){$('#cakeScene').classList.add('glow');$('#cakeMsg').textContent=`كل سنة وانت طيب يا ${CONFIG.name}! ${AGE} شمعة، وكل واحدة بدعوة حلوة.`;burst(W/2,H*.4,35);beep(523,659,784)}
+const cv=$('#cake');
+cv.onpointerdown=e=>{drag=e.clientX;moved=false;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(drag==null)return;const d=e.clientX-drag;if(Math.abs(d)>3){spin-=d*.012;drag=e.clientX;moved=true}};
+cv.onpointerup=()=>{drag=null;if(!moved)celebrate()};
+cv.onpointercancel=()=>drag=null;
+cv.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')celebrate()};
+$('#blow').onclick=()=>{lit=!lit;cakeReset();if(!lit){$('#cakeMsg').textContent='أمنيتك اتسجلت. يا رب تتحقق.';burst(W/2,H*.4,50);beep(1046,784,1046,1318)}};
+
+/* pixel soldiers */
+const box=g=>(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x|0,y|0,w,h)};
+function soldier(g,x,y,shirt,dir,fall){
+ g.save();g.translate(x,y);g.scale(dir,1);if(fall){g.translate(0,-4);g.rotate(-Math.PI/2)}
+ const q=box(g);
+ q(-10,-21,5,11,'#4a5238');q(-10,-18,5,1,'#2f3526'); /* bag */
+ q(-5,-8,4,7,'#3b4260');q(1,-8,4,7,'#2e344e');q(-5,-2,5,2,'#0d0f18');q(1,-2,6,2,'#0d0f18');
+ q(-6,-19,12,11,shirt);q(-4,-18,8,8,'#3a3f2c');q(-3,-14,3,3,'#596043');q(1,-14,3,3,'#596043');q(-6,-9,12,2,'#20222c');
+ q(-4,-26,9,7,'#d9a577');q(2,-24,2,2,'#0d0f18');q(-4,-21,9,2,'#a8714f');
+ q(-6,-31,12,6,'#353b45');q(-5,-32,10,1,'#59616e');q(-6,-26,3,5,'#353b45');q(1,-26,6,1,'#8fb4d9'); /* helmet */
+ q(-2,-16,6,3,'#7a4a2b');q(3,-17,11,3,'#1b1d26');q(13,-16,5,1,'#8a90a0');q(6,-14,2,5,'#1b1d26');q(3,-14,3,2,'#d9a577');q(9,-15,2,2,'#d9a577'); /* rifle */
+ g.restore();
+}
+function crate(g,x,y){const q=box(g);q(x-9,y-11,18,11,'#8c2f2a');q(x-9,y-13,18,3,'#2f4f8f');q(x-9,y-7,18,2,'#eaa645');q(x-2,y-9,4,4,'#f2e6c9')}
+const lg=$('#lobby').getContext('2d');
+function drawLobby(t){
+ const q=box(lg),k=calm?0:t/1000;
+ q(0,0,128,80,'#2a3563');q(0,30,128,20,'#6b4670');q(0,42,128,10,'#c4774f');
+ for(let x=0;x<128;x++){const h=8+Math.abs(Math.sin(x*.07))*14|0;q(x,56-h,1,h,'#24324a')}
+ q(0,56,128,24,'#3f5540');for(let x=3;x<128;x+=11)q(x,60+x%17,3,1,'#5d7a50');
+ const px=(k*8)%180-30;q(px,9,22,4,'#c9ced8');q(px+8,6,5,10,'#8a90a0');q(px,5,3,5,'#8a90a0');
+ const cy=16+Math.sin(k)*2;q(54,cy,20,4,'#eaa645');q(57,cy-3,14,3,'#eaa645');q(56,cy+4,1,8,'#f2e6c9');q(71,cy+4,1,8,'#f2e6c9');crate(lg,64,cy+25);
+ for(const x of [28,100]){q(x-16,70,32,4,'#20283f');q(x-12,74,24,2,'#eaa645')}
+ soldier(lg,28,71,'#4f73b8',1);soldier(lg,100,71,'#8b6fb0',-1);
+ for(let x=50;x<80;x+=6)q(x+(k*6%6),62,3,2,'#eaa645');
+}
+/* the match */
+const ag=$('#arena').getContext('2d');let gt=-1,step=0;
+const FEED=[[.1,'يوسف بدأ الضرب!'],[2.4,'يوسف العلق موّت مؤمن البرنس'],[4.4,'استنى... مؤمن قام تاني!'],[7.2,'مؤمن البرنس موّت يوسف العلق'],[8.6,'صندوق اللوت نزل']];
+function resetMatch(){gt=-1;step=0;$('#win').hidden=true;$('#fight').hidden=false;$('#fight').textContent='دوس علشان تبدأ الماتش';$('#feed').textContent='مستعد للخسارة؟'}
+$('#fight').onclick=()=>{resetMatch();gt=0;setPause(false);$('#fight').hidden=true};
+const clamp=v=>Math.max(0,Math.min(1,v));
+function match(){
+ const q=box(ag),T=gt,meDead=T>2.3&&T<4.4,himDead=T>7.1;
+ q(0,0,128,90,'#2a3563');q(0,34,128,24,'#6b4670');q(0,50,128,8,'#c4774f');
+ q(8,36,26,30,'#20283f');q(5,33,32,4,'#56384a');q(15,44,6,6,'#eaa645');q(92,42,30,24,'#20283f');q(100,48,6,6,'#eaa645');
+ q(0,66,128,24,'#3f5540');for(let x=2;x<128;x+=9)q(x,70+x%19,3,1,'#5d7a50');
+ const shot=(from,dir,on)=>{if(!on)return;const f=(T*5)%1;q(from+dir*f*50,60,6,1,'#fff4d8');if(f<.4)q(from-2,58,5,5,'#eaa645')};
+ soldier(ag,25,76,'#4f73b8',1,himDead);soldier(ag,103,76,'#8b6fb0',-1,meDead);
+ shot(43,1,T>.6&&T<2.3);shot(85,-1,T>5.3&&T<7.1);
+ const blood=(x,on)=>{if(on&&!calm)for(let i=0;i<9;i++)q(x+Math.sin(i*7+T*9)*8,60+(i*5+T*30)%16,2,2,'#b83b3b')};
+ blood(103,T>.9&&T<2.8);blood(25,T>5.6&&T<7.6);
+ const hp=(x,v)=>{q(x-15,30,30,5,'#070a18');q(x-14,31,28*v,3,v>.35?'#8fbf6a':'#b83b3b')};
+ hp(25,1-clamp((T-5.6)/1.5));hp(103,T>=4.4?1:1-clamp((T-.8)/1.5));
+ if(T>8.4){const y=Math.min(84,20+(T-8.4)*60);crate(ag,62,y);if(y>=84)for(let i=0;i<14;i++)q(58+Math.sin(i+T*2)*3,72-(i*5+T*14)%48,2,3,'#b83b3b')}
+ while(step<FEED.length&&T>=FEED[step][0]){$('#feed').textContent=FEED[step++][1];beep(step%2?220:440,330)}
+ if(T>9.8&&$('#win').hidden){$('#win').hidden=false;$('#fight').hidden=false;$('#fight').textContent='العب تاني';burst(W/2,H*.5,30);$('#win').scrollIntoView({block:'nearest',behavior:'smooth'})}
 }
 
-function loadTrees() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.trees) && parsed.trees.length) {
-        return parsed.trees.map(t => ({
-          ...t,
-          harvestHistory: Array.isArray(t.harvestHistory) ? t.harvestHistory : [],
-          lastHarvest: t.lastHarvest || null
-        }));
-      }
-    }
-  } catch (e) { /* ignore */ }
-  const seeded = seedTrees();
-  persist(seeded);
-  return seeded;
+/* scratch card */
+const sc=$('#scratch'),sg=sc.getContext('2d',{willReadFrequently:true});let scratching=false,won=false;
+const HAND=["..............oo..............", ".............ohdo.............", "............ohnndo............", "...........ohwnnndo...........", "...........ohwnnndo...........", "...........ohnnnndo...........", "...........ohnnnndo...........", "...........ohssssdo...........", "...........ohssssdo...........", "...........ohssssdo...........", "...........ohssssdo...........", "...........ohdssddo...........", "...........ohsddsdo...........", "...........ohssssdo...........", "........oo.ohssssdo...........", ".......ohdoohssssdo.o.........", "......ohssdohssssdoodo........", ".....ohssssdossssdohsdo.......", ".....ohdsssdodssdohsssdooo....", ".....ohsddsdosddsohdssdohdo...", ".....ohssssdossssohsdsohssdo..", ".....ohssssdossssohsssohdddo..", ".....ohssooooooooooooooossdo..", ".....ooooooooooosssssssdosdo..", ".....ohssssssssdosssssssdodo..", "....ohssssssssssdosssssssdoo..", "....ohsssssssssddossssssssdo..", "....ohssssssssssdossssssssdo..", ".....ohssssssssdosssssssssdo..", ".....ooooooooooossssssssssdo..", "......ohsssssssssssssssssdo...", ".......ohsssssssssssssssdo....", "........ooooooooooooooooo.....", "........owwwwwwwwwwwwwwwo.....", "........ooooooooooooooooo.....", ".......occccccccccccccccbo....", ".......occccccccccccccccbo....", ".......occccccccccccccccbo....", "........ooooooooooooooooo....."],HC={"o": "#070a18", "s": "#e7ab80", "h": "#f8d1ac", "d": "#b9785a", "n": "#ffdfd0", "w": "#ffffff", "c": "#5b7fc7", "b": "#3d5a99"};
+$('#hand').innerHTML=`<svg viewBox="0 0 30 39" shape-rendering="crispEdges" role="img" aria-label="إيد بكسل بتهزر معاك">${HAND.flatMap((row,y)=>[...row].map((k,x)=>HC[k]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${HC[k]}"/>`:'')).join('')}</svg>`;
+function cover(){won=false;$('#ticket').classList.remove('won');sg.globalCompositeOperation='source-over';
+ for(let y=0;y<150;y+=5)for(let x=0;x<150;x+=5){sg.fillStyle=(x+y)%15?'#8a90a0':'#a9afbd';sg.fillRect(x,y,5,5)}
+ sg.fillStyle='#070a18';sg.font='700 22px Handjet,monospace';sg.textAlign='center';sg.fillText('امسح هنا',75,80)}
+function win(){won=true;$('#ticket').classList.add('won');sg.clearRect(0,0,150,150);burst(W/2,H/2,45);beep(523,659,784,1046)}
+function scrape(e){
+ if(!scratching||won)return;const b=sc.getBoundingClientRect();
+ sg.globalCompositeOperation='destination-out';sg.fillRect(((e.clientX-b.left)/b.width*150|0)-9,((e.clientY-b.top)/b.height*150|0)-9,18,18);
 }
+function check(){if(won)return;const d=sg.getImageData(0,0,150,150).data;let n=0;for(let i=3;i<d.length;i+=4)if(!d[i])n++;if(n>600)win()}
+sc.onpointerdown=e=>{scratching=true;sc.setPointerCapture(e.pointerId);scrape(e)};
+sc.onpointermove=e=>{scrape(e);if(scratching)check()};sc.onpointerup=sc.onpointercancel=()=>scratching=false;
+sc.onkeydown=e=>{if(e.key==='Enter')win()};
 
-function persist(trees) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ trees: trees || state.trees }));
-  } catch (e) { /* ignore */ }
+/* vinyl record */
+const dc=$('#disc').getContext('2d');
+for(let y=0;y<64;y++)for(let x=0;x<64;x++){const dx=x-31.5,dy=y-31.5,d=Math.hypot(dx,dy);if(d>32)continue;
+ const shine=Math.abs(Math.sin(Math.atan2(dy,dx)-.8))>.93;
+ dc.fillStyle=d<2?'#070a18':d<11?(dx>3&&Math.abs(dy)<3?'#f2e6c9':'#eaa645'):d<12?'#8b6fb0':d>30.5?'#46506e':shine?'#46506e':(d|0)%3?'#0d1020':'#242b45';
+ dc.fillRect(x,y,1,1)}
+const tune=new Audio(CONFIG.song);tune.loop=true;tune.volume=.8;
+tune.onerror=()=>{if(cur===5)toast('ملف أغنية الأسطوانة مش موجود جنب الصفحة')};
+function toggleSong(){
+ if(tune.paused)tune.play().catch(()=>toast('ملف أغنية الأسطوانة مش موجود جنب الصفحة'));
+ else tune.pause();
 }
+$('#record').onclick=$('#song').onclick=toggleSong;
+const spinState=()=>{const on=!tune.paused;$('#disc').classList.toggle('spin',on);$('#record').classList.toggle('on',on);$('#song').textContent=on?'وقّف الأغنية':'شغّل الأغنية'};
+tune.onplay=tune.onpause=spinState;
 
-/* =========================================================
-   STATUS LOGIC
-   ========================================================= */
-function getStatus(tree) {
-  if (!tree.lastWatering) return { key: 'dark', label: 'متأخرة أوي', severity: 3 };
-  const days = (Date.now() - new Date(tree.lastWatering).getTime()) / DAY_MS;
-  const interval = tree.interval;
-  if (days < interval - 0.5) return { key: 'green', label: 'لسه مسقيّها', severity: 0 };
-  if (days < interval + 0.5) return { key: 'yellow', label: 'وقت السقاية جه', severity: 1 };
-  if (days < interval + 1.5) return { key: 'red', label: 'محتاجة سقاية', severity: 2 };
-  return { key: 'dark', label: 'متأخرة أوي', severity: 3 };
+/* sky, particles, pixel wipe */
+const sky=$('#sky').getContext('2d'),fx=$('#fx').getContext('2d');let W,H,stars=[],parts=[],wipe=0,last=0;
+function size(){W=Math.ceil(app.clientWidth/3);H=Math.ceil(app.clientHeight/3);for(const c of [sky,fx]){c.canvas.width=W;c.canvas.height=H}stars=Array.from({length:55},()=>[Math.random()*W|0,Math.random()*H*.7|0,Math.random()*6]);scenery()}
+const back=document.createElement('canvas');
+function scenery(){
+ back.width=W;back.height=H;const g=back.getContext('2d'),px=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+ const cols=['#070a18','#0b1026','#111a3a','#1a2250','#2a2a5c','#453566','#6b4670'],step=H/(cols.length-1);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=y/step,i=Math.min(v|0,cols.length-2),f=v-i;px(x,y,1,1,cols[i+(f*4>[[.5,2.5],[3.5,1.5]][y%2][x%2]?1:0)])}
+ const mx=W*.18|0,my=H*.13|0;
+ for(let y=-11;y<=11;y++)for(let x=-11;x<=11;x++)if(x*x+y*y<=121&&(x-5)**2+(y+3)**2>90)px(mx+x,my+y,1,1,'#3d3a66');
+ const ridge=(base,amp,freq,c)=>{for(let x=0;x<W;x++){const y=base-Math.abs(Math.sin(x*freq)*amp+Math.sin(x*freq*2.7)*amp*.4)|0;px(x,y,1,H-y,c)}};
+ ridge(H*.86,H*.09,.045,'#2b2450');ridge(H*.91,H*.05,.08,'#1a1a3c');
+ for(let x=0,i=0;x<W;i++){const w=7+i*5%8,h=H*.05+i*37%23,top=H-h-H*.04|0;px(x,top,w,H-top,'#0b0e22');for(let y=top+3;y<H-3;y+=5)for(let k=2;k<w-1;k+=4)if((x+k*3+y*7)%11<3)px(x+k,y,1,2,'#eaa645');x+=w+1}
 }
-
-function getHarvestStatus(tree) {
-  if (!tree.harvestInterval) return null;
-  if (!tree.lastHarvest) {
-    return { key: 'green', label: 'لسه ما حصدتش', severity: 0, daysToNext: 0 };
-  }
-  const days = (Date.now() - new Date(tree.lastHarvest).getTime()) / DAY_MS;
-  const interval = tree.harvestInterval;
-  const remaining = Math.max(0, Math.ceil(interval - days));
-  if (days < interval - 1) return { key: 'green', label: 'لسه بدري على الحصاد', severity: 0, daysToNext: remaining };
-  if (days < interval + 1) return { key: 'yellow', label: 'وقت حصاد الليمون', severity: 1, daysToNext: 0 };
-  if (days < interval + 3) return { key: 'red', label: 'لازم تحصد حالًا', severity: 2, daysToNext: 0 };
-  return { key: 'dark', label: 'فات وقت الحصاد', severity: 3, daysToNext: 0 };
+function burst(x,y,n){if(calm)return;for(let i=0;i<n;i++){const a=Math.random()*6.28,v=20+Math.random()*50;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1+Math.random(),c:['#eaa645','#f2e6c9','#5b7fc7','#8b6fb0'][i%4]})}}
+function firework(){burst(W*(.15+Math.random()*.7),H*(.12+Math.random()*.4),45);beep(220)}
+function frame(t){
+ const dt=Math.min((t-last)/1000,.05);last=t;
+ sky.drawImage(back,0,0);
+ const m=t%16000;if(!calm&&m<700){sky.fillStyle='#f2e6c9';for(let i=0;i<8;i++)sky.fillRect(W*.9-m/8+i*2|0,H*.08+m/16-i|0,1,1)}
+ stars.forEach(([x,y,p])=>{sky.globalAlpha=calm?.6:.5+.3*Math.sin(t/2600+p);sky.fillStyle='#f2e6c9';sky.fillRect(x,y,1,1)});sky.globalAlpha=1;
+ fx.clearRect(0,0,W,H);
+ if(started&&!paused){
+  time+=dt;
+  timers=timers.filter(k=>time<k.at||(k.fn(),false));
+  if(DUR[cur]){bars[cur].style.width=Math.min(100,time/DUR[cur]*100)+'%';if(time>=DUR[cur])go(cur+1)}
+  else bars[cur].style.width='100%';
+ }
+ parts=parts.filter(p=>(p.l-=dt)>0);
+ parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=30*dt;fx.fillStyle=p.c;fx.fillRect(p.x|0,p.y|0,2,2)});
+ if(wipe>0){fx.fillStyle='#070a18';for(let x=0;x<W;x+=8)for(let y=0;y<H;y+=8)if(((x*7+y*13)%97)/97<wipe)fx.fillRect(x,y,8,8);wipe-=dt*.9}
+ if(started&&cur===4)drawCake(t);
+ if(cur===6)$$('[data-n]').forEach((e,i)=>e.textContent=Math.round(e.dataset.n*(calm?1:clamp((time-.5-i*1.1)/1.8))));
+ if(started&&cur===2)drawLobby(t);
+ if(started&&cur===3){if(gt>=0&&!paused)gt+=dt;match()}
+ requestAnimationFrame(frame);
 }
-
-function getHealth(tree) {
-  const s = getStatus(tree).severity;
-  return [1, 0.7, 0.4, 0.1][s];
-}
-
-function getNeedsAttentionCount(trees) {
-  return trees.filter(t => getStatus(t).severity >= 1).length;
-}
-
-function pluralTrees(n) {
-  if (n === 0) return 'كله تمام، مفيش حاجة محتاجة سقاية';
-  if (n === 1) return 'شجرة واحدة محتاجة متابعة';
-  if (n === 2) return 'شجرتين محتاجين متابعة';
-  if (n <= 10) return `${n} شجرات محتاجين متابعة`;
-  return `${n} شجرة محتاجة متابعة`;
-}
-
-function getMostNeeding(trees) {
-  if (!trees.length) return null;
-  return trees.reduce((worst, t) => {
-    if (!worst) return t;
-    const a = getStatus(t).severity;
-    const b = getStatus(worst).severity;
-    if (a > b) return t;
-    if (a === b) {
-      const ta = new Date(t.lastWatering || 0).getTime();
-      const tb = new Date(worst.lastWatering || 0).getTime();
-      return ta < tb ? t : worst;
-    }
-    return worst;
-  }, null);
-}
-
-function getTotalHarvested(tree) {
-  if (!tree.harvestHistory || !tree.harvestHistory.length) return 0;
-  return tree.harvestHistory.reduce((sum, h) => sum + (h.weight || 0), 0);
-}
-
-function formatWeight(kg) {
-  if (kg === 0.25) return 'ربع كيلو';
-  if (kg === 0.5)  return 'نص كيلو';
-  if (kg === 0.75) return 'تلات أرباع';
-  if (kg === 1)    return 'كيلو';
-  if (kg === 1.5)  return 'كيلو ونص';
-  if (kg === 2)    return 'اتنين كيلو';
-  if (kg === 3)    return 'تلاتة كيلو';
-  if (kg === 4)    return 'أربعة كيلو';
-  if (kg === 5)    return 'خمسة كيلو';
-  return `${kg} كيلو`;
-}
-
-function formatTotalWeight(kg) {
-  if (kg === 0) return '0 كيلو';
-  if (Number.isInteger(kg)) return `${kg} كيلو`;
-  return `${kg.toFixed(2).replace(/\.?0+$/, '')} كيلو`;
-}
-
-/* =========================================================
-   FORMATTERS
-   ========================================================= */
-const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-
-function formatDate(iso) {
-  if (!iso) return '—';
-  const d = new Date(iso);
-  const day = d.getDate();
-  const month = AR_MONTHS[d.getMonth()];
-  let h = d.getHours();
-  const m = String(d.getMinutes()).padStart(2, '0');
-  const period = h >= 12 ? 'بالليل' : 'بالصبح';
-  h = h % 12 || 12;
-  return `${day} ${month} — ${String(h).padStart(2,'0')}:${m} ${period}`;
-}
-
-function getGreeting() {
-  const h = new Date().getHours();
-  if (h < 12) return 'صباح الخير';
-  return 'مساء الخير';
-}
-
-/* =========================================================
-   NAV
-   ========================================================= */
-function navigateTab(view) {
-  if (view === state.view && state.view !== 'detail') return;
-  state.nav = [{ view, treeId: null }];
-  state.view = view;
-  state.treeId = null;
-  render();
-}
-
-function openTree(treeId) {
-  if (state.view === 'detail' && state.treeId === treeId) return;
-  state.nav.push({ view: 'detail', treeId });
-  state.view = 'detail';
-  state.treeId = treeId;
-  render();
-}
-
-function goBack() {
-  if (state.nav.length <= 1) { navigateTab('home'); return; }
-  state.nav.pop();
-  const prev = state.nav[state.nav.length - 1];
-  state.view = prev.view;
-  state.treeId = prev.treeId;
-  render();
-}
-
-/* =========================================================
-   ACTIONS
-   ========================================================= */
-function waterTree(treeId) {
-  const tree = state.trees.find(t => t.id === treeId);
-  if (!tree) return;
-  const now = new Date().toISOString();
-  tree.lastWatering = now;
-  tree.history = tree.history || [];
-  tree.history.unshift({ timestamp: now });
-  persist();
-  render();
-  showToast(`تمام، اتسجلت سقاية ${tree.name}`, 'default');
-}
-
-function openHarvestSheet(treeId) {
-  const tree = state.trees.find(t => t.id === treeId);
-  if (!tree) return;
-
-  const sheet = document.getElementById('harvestSheet');
-  const overlay = document.getElementById('sheetOverlay');
-
-  const weightButtons = WEIGHT_OPTIONS.map(w => `
-    <button class="weight-btn" data-action="confirm-harvest" data-tree-id="${tree.id}" data-weight="${w.value}">
-      <span class="weight-btn-value">${w.shortLabel}</span>
-      <span class="weight-btn-label">${w.label}</span>
-    </button>
-  `).join('');
-
-  sheet.innerHTML = `
-    <div class="sheet-handle"></div>
-    <div class="sheet-title">
-      <span class="sheet-title-icon">${ICONS.basket}</span>
-      <span>حصاد الليمون</span>
-    </div>
-    <p class="sheet-sub">اختار كمية الليمون اللي حصدتها</p>
-    <div class="weight-grid">${weightButtons}</div>
-    <button class="sheet-cancel" data-action="close-sheet">إلغاء</button>
-  `;
-
-  overlay.classList.add('show');
-  sheet.classList.add('show');
-}
-
-function closeHarvestSheet() {
-  const sheet = document.getElementById('harvestSheet');
-  const overlay = document.getElementById('sheetOverlay');
-  sheet.classList.remove('show');
-  overlay.classList.remove('show');
-}
-
-function confirmHarvest(treeId, weight) {
-  const tree = state.trees.find(t => t.id === treeId);
-  if (!tree) return;
-  const now = new Date().toISOString();
-  const weightNum = parseFloat(weight);
-  tree.lastHarvest = now;
-  tree.harvestHistory = tree.harvestHistory || [];
-  tree.harvestHistory.unshift({
-    timestamp: now,
-    weight: weightNum,
-    weightLabel: formatWeight(weightNum)
-  });
-  persist();
-  closeHarvestSheet();
-  render();
-  showToast(`مبارك! اتسجل حصاد ${formatWeight(weightNum)} من ${tree.name}`, 'amber');
-}
-
-/* =========================================================
-   TOAST
-   ========================================================= */
-function showToast(message, tone) {
-  const container = document.getElementById('toastContainer');
-  const el = document.createElement('div');
-  el.className = 'toast' + (tone === 'amber' ? ' amber' : '');
-  el.innerHTML = `<span class="toast-icon">${ICONS.check}</span><span>${message}</span>`;
-  container.appendChild(el);
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => el.classList.add('show'));
-  });
-  setTimeout(() => {
-    el.classList.remove('show');
-    setTimeout(() => el.remove(), 320);
-  }, 2400);
-}
-
-/* =========================================================
-   RENDER: HOME
-   ========================================================= */
-function renderHome() {
-  const trees = state.trees;
-  const attention = getNeedsAttentionCount(trees);
-  const avgHealth = trees.reduce((sum, t) => sum + getHealth(t), 0) / (trees.length || 1);
-  const progressPct = Math.round(avgHealth * 100);
-  const statusTitle = pluralTrees(attention);
-  const statusDesc = attention === 0
-    ? 'كل الشجر مسقي في وقته، كمّل كده.'
-    : 'سجّل آخر مرة سقيت فيها كل شجرة عشان تعرف إنت متأخر ولا لأ.';
-
-  const treeCards = trees.map(t => {
-    const s = getStatus(t);
-    return `
-      <button class="tree-card" data-action="open-tree" data-tree-id="${t.id}">
-        <div class="tree-card-image">
-          <img src="${t.image}" alt="${t.name}" loading="lazy" onerror="this.style.display='none'">
-          <span class="tree-card-badge badge-${s.key}">${s.label}</span>
-        </div>
-        <div class="tree-card-body">
-          <span class="tree-card-name">${t.name}</span>
-          <span class="tree-card-interval">كل ${t.interval} أيام</span>
-        </div>
-      </button>
-    `;
-  }).join('');
-
-  return `
-    <section class="view">
-      <header class="hero">
-        <div class="hero-top">
-          <div class="brand">
-            <div class="brand-icon">${ICONS.leaf}</div>
-            <div class="brand-text">
-              <span class="brand-name">حديقتي</span>
-              <span class="brand-tag">دلّع شجرك وخلي جنينتك تمام</span>
-            </div>
-          </div>
-          <div class="day-chip">
-            <span class="day-chip-label">اليوم</span>
-            <span class="day-chip-value">متابعة السقاية</span>
-          </div>
-        </div>
-        <div class="hero-content">
-          <p class="greeting">${getGreeting()}</p>
-          <h1 class="hero-title">خلي جنينتك<br>دايمًا خضرة.</h1>
-        </div>
-      </header>
-
-      <div class="content">
-        <section class="section">
-          <div class="section-header">
-            <h2>حالة الجنينّة</h2>
-            <button class="link-btn" data-action="tab" data-view="trees">كل الشجر</button>
-          </div>
-
-          <div class="status-card">
-            <div class="status-card-top">
-              <div>
-                <h3 class="status-card-title">${statusTitle}</h3>
-                <p class="status-card-desc">${statusDesc}</p>
-              </div>
-              <div class="status-icon">${ICONS.droplet}</div>
-            </div>
-            <div class="progress-wrap">
-              <div class="progress-bar"><div class="progress-fill" style="width:${progressPct}%"></div></div>
-              <div class="progress-meta">
-                <span>صحة الجنينّة</span>
-                <span>${progressPct}%</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-header">
-            <h2>الشجر</h2>
-            <button class="link-btn" data-action="tab" data-view="trees">شوف الكل</button>
-          </div>
-          <div class="trees-grid">${treeCards}</div>
-        </section>
-
-        <section class="section">
-          <div class="cta-card">
-            <div class="cta-text">
-              <h3 class="cta-title">وقت السقاية قرّب؟</h3>
-              <p class="cta-desc">سجّل السقاية بضغطة واحدة.</p>
-            </div>
-            <button class="btn-primary" data-action="water-now">
-              ${ICONS.droplet}
-              <span>اسقي حالًا</span>
-            </button>
-          </div>
-        </section>
-      </div>
-    </section>
-  `;
-}
-
-/* =========================================================
-   RENDER: ALL TREES
-   ========================================================= */
-function renderTrees() {
-  const cards = state.trees.map(t => {
-    const s = getStatus(t);
-    return `
-      <button class="tree-card" data-action="open-tree" data-tree-id="${t.id}">
-        <div class="tree-card-image">
-          <img src="${t.image}" alt="${t.name}" loading="lazy" onerror="this.style.display='none'">
-          <span class="tree-card-badge badge-${s.key}">${s.label}</span>
-        </div>
-        <div class="tree-card-body">
-          <span class="tree-card-name">${t.name}</span>
-          <span class="tree-card-interval">كل ${t.interval} أيام</span>
-        </div>
-      </button>
-    `;
-  }).join('');
-
-  return `
-    <section class="view">
-      <div class="back-bar">
-        <button class="back-btn" data-action="back" aria-label="رجوع">${ICONS.back}</button>
-        <div>
-          <h1 class="page-title">كل الشجر</h1>
-          <p class="page-subtitle">${state.trees.length} نباتات في جنينتك</p>
-        </div>
-      </div>
-      <div class="content">
-        <div class="trees-grid">${cards}</div>
-      </div>
-    </section>
-  `;
-}
-
-/* =========================================================
-   RENDER: DETAIL
-   الحصاد لليمون بس — فيه تذكير كل ٨ أيام
-   ========================================================= */
-function renderDetail() {
-  const tree = state.trees.find(t => t.id === state.treeId);
-  if (!tree) {
-    return `
-      <section class="view">
-        <div class="back-bar">
-          <button class="back-btn" data-action="back" aria-label="رجوع">${ICONS.back}</button>
-          <h1 class="page-title">مش موجود</h1>
-        </div>
-        <div class="content">
-          <div class="empty-state">مش لاقيين النبات ده في جنينتك.</div>
-        </div>
-      </section>
-    `;
-  }
-
-  const s = getStatus(tree);
-  const hasHarvest = !!tree.harvestInterval; // لليمون بس
-  const harvestStatus = getHarvestStatus(tree);
-
-  const waterHistory = (tree.history || []).slice();
-  const harvestHistory = (tree.harvestHistory || []).slice();
-
-  const waterHistoryHtml = waterHistory.length
-    ? waterHistory.map(h => `
-        <div class="history-item">
-          <div class="history-icon">${ICONS.check}</div>
-          <div class="history-text">
-            <span class="history-main">اتسجلت السقاية</span>
-            <span class="history-time">${formatDate(h.timestamp)}</span>
-          </div>
-        </div>
-      `).join('')
-    : `<div class="empty-state">مفيش سجل للسقاية لسه</div>`;
-
-  const harvestHistoryHtml = harvestHistory.length
-    ? harvestHistory.map(h => `
-        <div class="history-item">
-          <div class="history-icon amber">${ICONS.basket}</div>
-          <div class="history-text">
-            <span class="history-main">اتسجل الحصاد</span>
-            <span class="history-time">${formatDate(h.timestamp)}</span>
-          </div>
-          <span class="history-weight">${h.weightLabel || formatWeight(h.weight || 0)}</span>
-        </div>
-      `).join('')
-    : `<div class="empty-state">مفيش سجل للحصاد لسه</div>`;
-
-  /* كارت الحصاد — لليمون بس */
-  const totalKg = getTotalHarvested(tree);
-  const harvestCount = (tree.harvestHistory || []).length;
-  const nextDueHtml = (() => {
-    if (!harvestStatus) return '';
-    if (!tree.lastHarvest) {
-      return `<span class="harvest-badge-due">ابدأ الحصاد وسجّله</span>`;
-    }
-    if (harvestStatus.severity >= 1) {
-      return `<span class="harvest-badge-due">${harvestStatus.label}</span>`;
-    }
-    return `<span class="harvest-badge-due" style="background:#17613C">باقي ${harvestStatus.daysToNext} أيام على الحصاد</span>`;
-  })();
-
-  const harvestCard = hasHarvest ? `
-    <div class="harvest-card">
-      <div class="harvest-card-head">
-        <div>
-          <div class="harvest-card-title">حصاد الليمون</div>
-          <div class="harvest-card-sub">التذكير كل ${tree.harvestInterval} أيام</div>
-        </div>
-        <div class="harvest-card-icon">${ICONS.basket}</div>
-      </div>
-      <div class="harvest-stats">
-        <div class="harvest-stat">
-          <span class="harvest-stat-label">إجمالي الحصاد</span>
-          <span class="harvest-stat-value">${formatTotalWeight(totalKg)}</span>
-        </div>
-        <div class="harvest-stat">
-          <span class="harvest-stat-label">عدد مرات الحصاد</span>
-          <span class="harvest-stat-value">${harvestCount} مرة</span>
-        </div>
-        <div class="harvest-stat">
-          <span class="harvest-stat-label">آخر حصاد</span>
-          <span class="harvest-stat-value" style="font-size:12.5px">${tree.lastHarvest ? formatDate(tree.lastHarvest) : 'لسه'}</span>
-        </div>
-        <div class="harvest-stat">
-          <span class="harvest-stat-label">الموسم</span>
-          <span class="harvest-stat-value" style="font-size:12.5px">${tree.harvestSeason || '—'}</span>
-        </div>
-      </div>
-      ${nextDueHtml}
-    </div>
-  ` : '';
-
-  const harvestButton = hasHarvest ? `
-    <button class="btn-harvest" data-action="open-harvest-sheet" data-tree-id="${tree.id}">
-      ${ICONS.basket}
-      <span>حصدت الليمون</span>
-    </button>
-  ` : '';
-
-  const harvestSection = hasHarvest ? `
-    <section class="history-section">
-      <h3 class="history-title">سجل الحصاد</h3>
-      <div class="history-list">${harvestHistoryHtml}</div>
-    </section>
-  ` : '';
-
-  return `
-    <section class="view">
-      <div class="back-bar">
-        <button class="back-btn" data-action="back" aria-label="رجوع">${ICONS.back}</button>
-        <div>
-          <h1 class="page-title">${tree.name}</h1>
-          <p class="page-subtitle">تفاصيل النبات وسجل السقاية${hasHarvest ? ' والحصاد' : ''}</p>
-        </div>
-      </div>
-
-      <div class="detail-hero">
-        <img src="${tree.image}" alt="${tree.name}" onerror="this.style.display='none'">
-        <div class="detail-hero-overlay">
-          <span class="detail-status-pill badge-${s.key}">${s.label}</span>
-          <h2 class="detail-hero-title">${tree.name}</h2>
-        </div>
-      </div>
-
-      <div class="detail-body">
-        <p class="detail-desc">${tree.description}</p>
-
-        <div class="stats-grid">
-          <div class="stat">
-            <div class="stat-icon">${ICONS.clock}</div>
-            <div>
-              <div class="stat-label">آخر سقاية</div>
-              <div class="stat-value">${formatDate(tree.lastWatering)}</div>
-            </div>
-          </div>
-          <div class="stat">
-            <div class="stat-icon">${ICONS.calendar}</div>
-            <div>
-              <div class="stat-label">الفاصل المقترح للسقاية</div>
-              <div class="stat-value">كل ${tree.interval} أيام</div>
-            </div>
-          </div>
-        </div>
-
-        ${harvestCard}
-
-        <div class="actions-row">
-          <button class="btn-water" data-action="water-tree" data-tree-id="${tree.id}">
-            ${ICONS.droplet}
-            <span>سقيت حالًا</span>
-          </button>
-          ${harvestButton}
-        </div>
-
-        <section class="history-section">
-          <h3 class="history-title">سجل السقاية</h3>
-          <div class="history-list">${waterHistoryHtml}</div>
-        </section>
-
-        ${harvestSection}
-      </div>
-    </section>
-  `;
-}
-
-/* =========================================================
-   RENDER: NAV
-   ========================================================= */
-function renderNav() {
-  const nav = document.getElementById('bottomNav');
-  const items = [
-    { view: 'home', label: 'الرئيسية', icon: ICONS.home },
-    { view: 'trees', label: 'الشجر', icon: ICONS.plant }
-  ];
-  const activeView = state.view === 'detail' ? 'trees' : state.view;
-  nav.innerHTML = items.map(it => `
-    <button class="nav-item ${activeView === it.view ? 'active' : ''}" data-action="tab" data-view="${it.view}">
-      ${it.icon}
-      <span>${it.label}</span>
-    </button>
-  `).join('');
-}
-
-/* =========================================================
-   MAIN RENDER
-   ========================================================= */
-function render() {
-  const views = document.getElementById('views');
-  let html = '';
-  if (state.view === 'home') html = renderHome();
-  else if (state.view === 'trees') html = renderTrees();
-  else if (state.view === 'detail') html = renderDetail();
-  views.innerHTML = html;
-  renderNav();
-  window.scrollTo({ top: 0, behavior: 'auto' });
-}
-
-/* =========================================================
-   EVENTS
-   ========================================================= */
-document.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-action]');
-  if (!el) return;
-  const action = el.dataset.action;
-
-  if (action === 'tab') navigateTab(el.dataset.view);
-  else if (action === 'open-tree') openTree(el.dataset.treeId);
-  else if (action === 'back') goBack();
-  else if (action === 'water-tree') waterTree(el.dataset.treeId);
-  else if (action === 'open-harvest-sheet') openHarvestSheet(el.dataset.treeId);
-  else if (action === 'confirm-harvest') confirmHarvest(el.dataset.treeId, el.dataset.weight);
-  else if (action === 'close-sheet') closeHarvestSheet();
-  else if (action === 'water-now') {
-    const target = getMostNeeding(state.trees);
-    if (target) {
-      openTree(target.id);
-      setTimeout(() => {
-        const btn = document.querySelector('.btn-water');
-        if (btn) btn.focus({ preventScroll: true });
-      }, 260);
-    }
-  }
-}, { passive: true });
-
-/* قفل الشيت لو دوست برة */
-document.getElementById('sheetOverlay').addEventListener('click', closeHarvestSheet);
-
-/* =========================================================
-   INIT
-   ========================================================= */
-function init() {
-  state.trees = loadTrees();
-  persist();
-  render();
-}
-
-init();
+addEventListener('resize',size);size();requestAnimationFrame(frame);
 </script>
 </body>
 </html>
